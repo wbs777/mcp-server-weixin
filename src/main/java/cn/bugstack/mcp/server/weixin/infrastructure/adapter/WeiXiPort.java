@@ -34,7 +34,7 @@ public class WeiXiPort implements IWeiXiPort {
     public WeiXinNoticeFunctionResponse weixinNotice(WeiXinNoticeFunctionRequest request) throws IOException {
         // 1. 获取 accessToken
         String accessToken = weixinAccessToken.getIfPresent(properties.getAppid());
-        if (null == accessToken){
+        if (null == accessToken) {
             Call<WeixinTokenResponseDTO> call = weixinApiService.getToken("client_credential", properties.getAppid(), properties.getAppsecret());
             WeixinTokenResponseDTO weixinTokenResponseDTO = call.execute().body();
             assert weixinTokenResponseDTO != null;
